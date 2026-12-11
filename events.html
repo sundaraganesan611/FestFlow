@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Events | FestFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .explore-heading {
+            padding: 55px 5%;
+            background: #f8faff;
+        }
+
+        .explore-heading h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(30px, 5vw, 44px);
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 12px;
+        }
+
+        .explore-heading p {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .explore-events-section {
+            padding: 40px 5% 70px;
+        }
+
+        .explore-events-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+            margin-bottom: 25px;
+            color: #111827;
+        }
+
+        .explore-events-section .events-grid {
+            width: 100%;
+        }
+
+        .explore-back {
+            display: inline-block;
+            margin-top: 22px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" style="text-decoration:none; color:#2563eb; font-size:25px; font-weight:800; font-family:'Plus Jakarta Sans',sans-serif;">
+            FestFlow.
+        </a>
+
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="events.html" class="active">Explore Events</a>
+            <a href="my-registrations.html">My Registrations</a>
+        </nav>
+
+        <div class="header-actions"></div>
+    </header>
+
+    <!-- PAGE INTRO -->
+    <section class="explore-heading">
+        <h1>Explore Events ✨</h1>
+        <p>
+            Discover exciting events, workshops, competitions and activities
+            happening at your campus.
+        </p>
+
+        <a href="index.html" class="explore-back">
+            ← Back to Home
+        </a>
+    </section>
+
+    <!-- EVENTS LIST -->
+    <section class="explore-events-section">
+        <h2>All Upcoming Events</h2>
+
+        <!-- app.js loads Supabase events into this container -->
+        <div id="featured-events" class="events-grid">
+            <p>Loading events...</p>
+        </div>
+    </section>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Details | FestFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">F</span>
+            <span>FestFlow</span>
+        </div>
+
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="events.html">Explore Events</a>
+            <a href="my-registrations.html">My Registrations</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="register.html" class="signup-btn">Get Started</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <a href="index.html" class="view-all">← Back to Home</a>
+
+        <section class="detail-card">
+
+            <span id="event-category" class="event-category">
+                Category
+            </span>
+
+            <h1 id="event-title">Event Title</h1>
+
+            <p id="event-description">
+                Event description will appear here.
+            </p>
+
+            <div class="event-information">
+                <div>
+                    <h4>Date</h4>
+                    <p id="event-date">Date</p>
+                </div>
+
+                <div>
+                    <h4>Venue</h4>
+                    <p id="event-venue">Venue</p>
+                </div>
+            </div>
+
+            <button id="register-button" class="hero-btn">
+                Register for Event →
+            </button>
+
+            <p id="registration-message"></p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <h3>FestFlow</h3>
+        <p>Discover. Register. Celebrate.</p>
+        <p>© 2026 FestFlow. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

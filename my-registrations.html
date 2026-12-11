@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Registrations | FestFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">F</span>
+            <span>FestFlow</span>
+        </div>
+
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="events.html">Explore Events</a>
+            <a href="my-registrations.html" class="active">My Registrations</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="register.html" class="signup-btn">Get Started</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="section">
+            <span class="section-label">YOUR ACTIVITIES</span>
+
+            <h1 class="registration-title">My Registrations</h1>
+
+            <p class="registration-description">
+                Keep track of all the events you have registered for.
+            </p>
+
+            <div id="registration-list" class="events-grid">
+                <p>Loading your registrations...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <h3>FestFlow</h3>
+        <p>Discover. Register. Celebrate.</p>
+        <p>© 2026 FestFlow. All rights reserved.</p>
+    </footer>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+
+    <!-- Application -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

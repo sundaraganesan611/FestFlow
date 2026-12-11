@@ -1,0 +1,989 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | FestFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .event-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(15,23,42,.65);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .event-modal.active { display: flex; }
+
+        .event-modal-content {
+            background: #fff;
+            width: 100%;
+            max-width: 540px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 25px 70px rgba(0,0,0,.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 22px;
+        }
+
+        .modal-header h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 23px;
+            color: #0f172a;
+            margin: 0 0 6px;
+        }
+
+        .modal-header p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        #close-event-modal {
+            width: 36px;
+            height: 36px;
+            border: 0;
+            border-radius: 9px;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        #add-event-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #add-event-form label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-top: 7px;
+        }
+
+        #add-event-form input,
+        #add-event-form select,
+        #add-event-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #fff;
+            color: #0f172a;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        #event-category {
+            display: block !important;
+            width: 100% !important;
+            min-height: 46px;
+            background: #fff !important;
+            color: #0f172a !important;
+            appearance: auto !important;
+            -webkit-appearance: menulist !important;
+            cursor: pointer;
+        }
+
+        #event-category option {
+            background: #fff;
+            color: #0f172a;
+        }
+
+        #add-event-form textarea { resize: vertical; }
+
+        #event-form-message {
+            min-height: 18px;
+            font-size: 13px;
+            margin: 4px 0;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .modal-actions button { flex: 1; min-height: 44px; }
+
+        .modal-cancel-btn {
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #334155;
+            border-radius: 9px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .modal-cancel-btn:hover { background: #e2e8f0; }
+
+        #save-event-btn { border: 0; cursor: pointer; }
+        #save-event-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+        .event-toolbar,
+        .student-toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .event-toolbar input,
+        .event-toolbar select,
+        .student-toolbar input,
+        .student-toolbar select {
+            min-height: 44px;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #fff;
+            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .event-toolbar input,
+        .student-toolbar input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .event-toolbar select,
+        .student-toolbar select {
+            min-width: 165px;
+            cursor: pointer;
+        }
+
+        .event-toolbar input:focus,
+        .event-toolbar select:focus,
+        .student-toolbar input:focus,
+        .student-toolbar select:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,.1);
+        }
+
+        .student-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .student-summary-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .student-summary-card span {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .student-summary-card strong {
+            display: block;
+            color: #0f172a;
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .student-results-info {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0 0 14px;
+        }
+
+        @media(max-width:600px) {
+            .event-modal-content { padding: 21px; }
+            .modal-actions { flex-direction: column-reverse; }
+            .event-toolbar,
+            .student-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .event-toolbar input,
+            .event-toolbar select,
+            .student-toolbar input,
+            .student-toolbar select {
+                width: 100%;
+            }
+        }
+
+        .student-action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }   
+
+        .student-view-btn,
+        .student-delete-btn {
+            border: 0;
+            border-radius: 7px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .student-view-btn {
+            background: #eef2ff;
+            color: #4338ca;
+        }
+
+        .student-delete-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .student-details-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            background: rgba(15, 23, 42, .65);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .student-details-modal.active {
+            display: flex;
+        }
+
+        .student-details-content {
+            background: #fff;
+            width: 100%;
+            max-width: 480px;
+            padding: 28px;
+            border-radius: 16px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .student-details-content h2 {
+            margin: 0 0 18px;
+            color: #0f172a;
+        }
+
+        .student-detail-row {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .student-detail-row span {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .student-detail-row strong {
+            color: #0f172a;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .student-modal-close {
+            margin-top: 20px;
+            width: 100%;
+            min-height: 42px;
+            border: 0;
+            border-radius: 9px;
+            background: #0f172a;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+
+        /* ========================================
+        ADMIN ANALYTICS
+        ======================================== */
+
+        .analytics-category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .analytics-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            padding: 20px;
+        }
+
+        .analytics-card span {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .analytics-card strong {
+            color: #0f172a;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .analytics-panel {
+            min-width: 0;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .analytics-panel h3 {
+            margin: 0 0 6px;
+            color: #0f172a;
+            font-size: 16px;
+        }
+
+        .analytics-panel > p {
+            margin: 0 0 22px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .analytics-bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 12px;
+            min-height: 220px;
+            padding: 15px 5px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .analytics-bar-item {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 200px;
+            gap: 8px;
+        }
+
+        .analytics-bar-value {
+            color: #475569;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .analytics-bar {
+            width: min(42px, 75%);
+            min-height: 4px;
+            background: linear-gradient(180deg, #818cf8, #4f46e5);
+            border-radius: 7px 7px 0 0;
+            transition: height .3s ease;
+        }
+
+        .analytics-bar-label {
+            color: #64748b;
+            font-size: 11px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .department-analytics-item {
+            margin-bottom: 19px;
+        }
+
+        .department-analytics-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 12px;
+        }
+
+        .department-analytics-track {
+            width: 100%;
+            height: 9px;
+            background: #f1f5f9;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .department-analytics-fill {
+            height: 100%;
+            background: #6366f1;
+            border-radius: 20px;
+        }
+
+        .analytics-empty {
+            color: #64748b;
+            font-size: 13px;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .analytics-popular-panel {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .analytics-category-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .analytics-category-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .analytics-panel {
+                padding: 16px;
+            }
+
+            .analytics-bar-chart {
+                gap: 5px;
+            }
+
+            .analytics-bar-label {
+                font-size: 9px;
+            }
+        }
+
+
+        /* REGISTRATION MANAGEMENT */
+
+        .registration-toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .registration-toolbar input,
+        .registration-toolbar select {
+            min-height: 44px;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #fff;
+            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .registration-toolbar input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .registration-toolbar select {
+            min-width: 145px;
+        }
+
+        .registration-delete-btn {
+            border: 0;
+            border-radius: 7px;
+            padding: 8px 12px;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .registration-delete-btn:hover {
+            background: #fecaca;
+        }
+
+        @media(max-width: 650px) {
+            .registration-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .registration-toolbar input,
+            .registration-toolbar select {
+                width: 100%;
+            }
+        }
+
+        
+    </style>
+</head>
+
+<body class="admin-body">
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <span class="logo-icon">F</span>
+            <span>FestFlow</span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="admin-nav">
+            <a href="#overview" class="admin-nav-link active"><span>▦</span> Overview</a>
+            <a href="#analytics" class="admin-nav-link"><span>▥</span> Analytics</a>
+            <a href="#events" class="admin-nav-link"><span>◫</span> Events</a>
+            <a href="#registrations" class="admin-nav-link"><span>▤</span> Registrations</a>
+            <a href="#students" class="admin-nav-link"><span>♙</span> Students</a>
+        </nav>
+
+        <div class="admin-sidebar-bottom">
+            <a href="index.html" class="admin-nav-link"><span>↗</span> View Website</a>
+            <button type="button" class="admin-logout-btn" onclick="logoutUser()">
+                <span>⇥</span> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <span class="section-label">ADMINISTRATION</span>
+                <h1>Dashboard Overview</h1>
+                <p>Manage your college events and registrations.</p>
+            </div>
+
+            <div class="admin-user">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong id="admin-name">Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="admin-section">
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card">
+                    <div class="stat-icon blue">▦</div>
+                    <p>Total Events</p>
+                    <h2 id="total-events">--</h2>
+                    <span>Events in database</span>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="stat-icon green">▤</div>
+                    <p>Total Registrations</p>
+                    <h2 id="total-registrations">--</h2>
+                    <span>Student registrations</span>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="stat-icon orange">♙</div>
+                    <p>Total Students</p>
+                    <h2 id="total-students">--</h2>
+                    <span>Registered accounts</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics" class="admin-section">
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Dashboard Analytics</h2>
+                    <p>Insights into events, registrations and students.</p>
+                </div>
+                <button type="button" class="admin-export-btn" id="refresh-analytics-btn">
+                    ↻ Refresh Analytics
+                </button>
+            </div>
+
+            <div class="analytics-category-grid" id="analytics-category-grid">
+                <div class="analytics-card">
+                    <span>Cultural Events</span>
+                    <strong id="analytics-cultural">--</strong>
+                </div>
+                <div class="analytics-card">
+                    <span>Workshop Events</span>
+                    <strong id="analytics-workshops">--</strong>
+                </div>
+                <div class="analytics-card">
+                    <span>Sports Events</span>
+                    <strong id="analytics-sports">--</strong>
+                </div>
+                <div class="analytics-card">
+                    <span>Other Events</span>
+                    <strong id="analytics-other">--</strong>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="analytics-panel">
+                    <h3>Monthly Registration Trends</h3>
+                    <p>Registrations over the last 6 months</p>
+                    <div id="monthly-registration-chart"
+                        class="analytics-bar-chart">
+                        <p>Loading analytics...</p>
+                    </div>
+                </div>
+
+                <div class="analytics-panel">
+                    <h3>Department Distribution</h3>
+                    <p>Students grouped by department</p>
+                    <div id="department-analytics">
+                        <p>Loading analytics...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-panel analytics-popular-panel">
+                <h3>Most Popular Events</h3>
+                <p>Events ranked by student registrations</p>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Event Name</th>
+                                <th>Category</th>
+                                <th>Registrations</th>
+                            </tr>
+                        </thead>
+                        <tbody id="popular-events-list">
+                            <tr><td colspan="4">Loading analytics...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- EVENTS -->
+        <section id="events" class="admin-section">
+            <div class="admin-section-heading">
+            <div>
+                <h2>Event Management</h2>
+                <p>Manage all your college events.</p>
+            </div>
+
+            <div class="admin-heading-actions">
+                <button type="button" class="admin-export-btn" id="export-events-btn">
+                    ↓ Export Events
+                </button>
+
+                <button type="button" class="admin-primary-btn" id="add-event-btn">
+                    + Add New Event
+                </button>
+            </div>
+        </div>
+
+            <div class="event-toolbar">
+                <input type="search" id="event-search"
+                    placeholder="Search events by title or location...">
+
+                <select id="event-category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Workshops">Workshops</option>
+                    <option value="Sports">Sports</option>
+                </select>
+
+                <select id="event-sort">
+                    <option value="date-asc">Date: Earliest First</option>
+                    <option value="date-desc">Date: Latest First</option>
+                    <option value="title-asc">Title: A to Z</option>
+                    <option value="title-desc">Title: Z to A</option>
+                </select>
+            </div>
+
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Event Name</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Venue</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-events-list">
+                        <tr><td colspan="5">Loading events...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="admin-events-pagination" class="admin-events-pagination"></div>
+        </section>
+
+        
+        <!-- REGISTRATIONS -->
+        <section id="registrations" class="admin-section">
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Registration Management</h2>
+                    <p>Search, filter and manage all student registrations.</p>
+                </div>
+
+                <button type="button" class="admin-export-btn"
+                    id="export-registrations-btn">
+                    ↓ Export Registrations
+                </button>
+            </div>
+
+            <div class="registration-toolbar">
+                <input type="search" id="registration-search"
+                    placeholder="Search student, email or event...">
+
+                <select id="registration-department-filter">
+                    <option value="all">All Departments</option>
+                </select>
+
+                <select id="registration-year-filter">
+                    <option value="all">All Years</option>
+                    <option value="1">First Year</option>
+                    <option value="2">Second Year</option>
+                    <option value="3">Third Year</option>
+                    <option value="4">Fourth Year</option>
+                </select>
+
+                <select id="registration-sort">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+            </div>
+
+            <p id="registration-results-info" class="student-results-info">
+                Loading registrations...
+            </p>
+
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                            <th>Event Name</th>
+                            <th>Registered At</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="admin-registrations-list">
+                        <tr><td colspan="7">Loading registrations...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="registration-pagination"
+                class="admin-events-pagination"></div>
+        </section>
+
+        <!-- STUDENTS -->
+        <section id="students" class="admin-section">
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Student Management</h2>
+                    <p>Search, filter and view registered student accounts.</p>
+                </div>
+
+                <button type="button" class="admin-export-btn"
+                    id="export-students-btn">
+                    ↓ Export Students
+                </button>
+            </div>
+
+            <div class="student-summary-grid" id="student-summary-grid">
+                <div class="student-summary-card">
+                    <span>Total Students</span>
+                    <strong id="student-summary-total">--</strong>
+                </div>
+                <div class="student-summary-card">
+                    <span>Departments</span>
+                    <strong id="student-summary-departments">--</strong>
+                </div>
+                <div class="student-summary-card">
+                    <span>First Year</span>
+                    <strong id="student-summary-year-1">--</strong>
+                </div>
+                <div class="student-summary-card">
+                    <span>Second Year</span>
+                    <strong id="student-summary-year-2">--</strong>
+                </div>
+                <div class="student-summary-card">
+                    <span>Third Year</span>
+                    <strong id="student-summary-year-3">--</strong>
+                </div>
+                <div class="student-summary-card">
+                    <span>Fourth Year</span>
+                    <strong id="student-summary-year-4">--</strong>
+                </div>
+            </div>
+
+            <div class="student-toolbar">
+                <input type="search" id="student-search"
+                    placeholder="Search by student name or email...">
+
+                <select id="student-department-filter">
+                    <option value="all">All Departments</option>
+                </select>
+
+                <select id="student-year-filter">
+                    <option value="all">All Years</option>
+                    <option value="1">First Year</option>
+                    <option value="2">Second Year</option>
+                    <option value="3">Third Year</option>
+                    <option value="4">Fourth Year</option>
+                </select>
+            </div>
+
+            <p class="student-results-info" id="student-results-info">
+                Loading students...
+            </p>
+
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-students-list">
+                        <tr><td colspan="5">Loading students...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- STUDENT DETAILS MODAL -->
+        <div class="student-details-modal" id="student-details-modal">
+            <div class="student-details-content">
+                <h2>Student Details</h2>
+
+                <div id="student-details-body"></div>
+
+                <button type="button" class="student-modal-close"
+                    id="close-student-details">
+                    Close
+                </button>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- ADD / EDIT EVENT MODAL -->
+<div class="event-modal" id="event-modal">
+    <div class="event-modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2>Add New Event</h2>
+                <p>Create a new college event.</p>
+            </div>
+
+            <button type="button" id="close-event-modal" aria-label="Close modal">
+                &times;
+            </button>
+        </div>
+
+        <form id="add-event-form">
+
+            <label for="event-title">Event Name *</label>
+            <input type="text" id="event-title"
+                placeholder="Enter event name" maxlength="150" required>
+
+            <label for="event-category">Category *</label>
+            <select id="event-category" name="category" required>
+                <option value="" selected disabled>Select a category</option>
+                <option value="Cultural">Cultural</option>
+                <option value="Workshops">Workshops</option>
+                <option value="Sports">Sports</option>
+            </select>
+
+            <label for="event-date">Event Date & Time *</label>
+            <input type="datetime-local" id="event-date" required>
+
+            <label for="event-location">Venue *</label>
+            <input type="text" id="event-location"
+                placeholder="Enter event venue" maxlength="200" required>
+
+            <label for="event-description">Description *</label>
+            <textarea id="event-description" rows="4"
+                placeholder="Describe your event" required></textarea>
+
+            <label for="event-image">Image URL (Optional)</label>
+            <input type="url" id="event-image"
+                placeholder="https://example.com/image.jpg">
+
+            <p id="event-form-message" role="status"></p>
+
+            <div class="modal-actions">
+                <button type="button" class="modal-cancel-btn" id="cancel-event-btn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="admin-primary-btn" id="save-event-btn">
+                    Create Event
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+<script src="js/admin-events.js"></script>
+
+</body>
+</html>

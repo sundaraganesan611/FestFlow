@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FestFlow | Campus Events</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">F</span>
+            <span>FestFlow</span>
+        </div>
+
+        <nav class="navbar">
+            <a href="index.html" class="active">Home</a>
+            <a href="events.html">Explore Events</a>
+            <a href="my-registrations.html">My Registrations</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="register.html" class="signup-btn">Get Started</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-tag">YOUR CAMPUS. YOUR MOMENTS.</span>
+
+                <h1>
+                    Discover events.<br>
+                    <span>Make memories.</span>
+                </h1>
+
+                <p>
+                    Explore exciting college events, discover your interests
+                    and never miss a moment happening on your campus.
+                </p>
+
+                <a href="./events.html" class="hero-btn">
+                    Explore Events →
+                </a>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <span class="hero-emoji">🎉</span>
+                    <h3>Something exciting is happening!</h3>
+                    <p>Your next campus experience starts here.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORY SECTION -->
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">DISCOVER</span>
+                    <h2>Explore Categories</h2>
+                </div>
+            </div>
+
+            <div class="category-grid">
+
+                <div class="category-card cultural">
+                    <span>🎭</span>
+                    <h3>Cultural</h3>
+                    <p>Festivals, music and arts</p>
+                </div>
+
+                <div class="category-card workshops">
+                    <span>💡</span>
+                    <h3>Workshops</h3>
+                    <p>Learn and build skills</p>
+                </div>
+
+                <div class="category-card sports">
+                    <span>🏆</span>
+                    <h3>Sports</h3>
+                    <p>Compete and celebrate</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EVENTS SECTION -->
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">DON'T MISS OUT</span>
+                    <h2>Featured Events</h2>
+                </div>
+
+                <a href="events.html" class="view-all">
+                    View all →
+                </a>
+            </div>
+
+            <div id="featured-events" class="events-grid">
+                <!-- Events will be added using JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h3>FestFlow</h3>
+        <p>Discover. Register. Celebrate.</p>
+        <p>© 2026 FestFlow. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
